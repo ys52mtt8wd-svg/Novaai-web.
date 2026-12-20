@@ -2,32 +2,20 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#111827"><link rel="manifest" href="manifest.webmanifest">
-<title>NovaAI</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#0b1020;color:#e5e7eb;font:16px system-ui}
-main{max-width:850px;margin:auto;height:100dvh;display:flex;flex-direction:column;padding:16px}
-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #293247;padding:8px 0 16px}
-h1{font-size:23px;margin:0}.muted{color:#9ca3af;font-size:13px}
-#chat{flex:1;overflow:auto;padding:16px 0;display:flex;flex-direction:column;gap:12px}
-.msg{white-space:pre-wrap;line-height:1.5;padding:12px 15px;border-radius:16px;max-width:90%}
-.user{background:#263b68;align-self:flex-end}.bot{background:#172033;align-self:flex-start}
-form{display:flex;gap:8px}textarea{flex:1;resize:none;min-height:48px;max-height:140px;padding:13px;border-radius:12px;border:1px solid #39445b;background:#121a2b;color:white;font:inherit}
-button{border:0;border-radius:12px;padding:12px 16px;background:#4f75d5;color:white;font-weight:650}
-details{margin-top:12px;background:#121a2b;border-radius:12px;padding:12px}input,select{width:100%;margin:5px 0 12px;padding:10px;border-radius:8px;background:#0b1020;color:white;border:1px solid #39445b}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.actions button{background:#303d58}
-</style></head>
+<meta name="theme-color" content="#0b1020"><link rel="manifest" href="manifest.webmanifest">
+<title>NovaAI</title><link rel="stylesheet" href="styles.css">
+</head>
 <body><main>
-<header><div><h1>✦ NovaAI</h1><div class="muted">Личный ИИ-помощник</div></div><span class="muted">Web 0.4</span></header>
-<div id="chat" aria-live="polite"><div class="msg bot">Привет! Я NovaAI. Открой настройки, чтобы подключить совместимый API, или используй демонстрационный режим.</div></div>
-<form id="form"><textarea id="prompt" placeholder="Напиши сообщение..." required></textarea><button>Отправить</button></form>
-<details><summary>Настройки подключения</summary>
-<label>Режим</label><select id="mode"><option value="demo">Демонстрационный</option><option value="api">API (OpenAI-compatible)</option></select>
-<label>Адрес API</label><input id="endpoint" placeholder="https://example.com/v1/chat/completions">
-<label>Модель</label><input id="model" placeholder="Название модели">
-<label>API-ключ</label><input id="key" type="password" placeholder="Вставь ключ">
-<label>Системная инструкция</label><input id="system" value="Ты полезный ИИ-помощник. Отвечай по-русски.">
-<div class="actions"><button type="button" id="save">Сохранить</button><button type="button" id="export">Экспорт истории</button><button type="button" id="clear">Очистить чат</button></div>
-<p class="muted">Ключ хранится в локальном хранилище браузера. Не используй секретный или рабочий ключ на общедоступном устройстве. Для публичного сервиса подключай API через собственный сервер.</p>
-</details></main>
-<script src="app.js"></script></body></html>
+<header><div><h1>✦ NovaAI</h1><p>Мультипровайдерный ИИ-помощник</p></div><span class="version">Web 0.5</span></header>
+<section id="chat" aria-live="polite"><div class="msg bot">Привет! Я NovaAI. Выбери провайдера в настройках и подключи серверный шлюз.</div></section>
+<form id="form"><textarea id="prompt" placeholder="Напиши сообщение..." required></textarea><button id="send">Отправить</button></form>
+<details open><summary>Настройки NovaAI</summary>
+<label for="provider">Провайдер</label><select id="provider">
+<option value="openrouter">OpenRouter</option><option value="openai">OpenAI</option><option value="deepseek">DeepSeek</option><option value="groq">Groq</option><option value="mistral">Mistral</option><option value="together">Together AI</option><option value="fireworks">Fireworks AI</option>
+</select>
+<label for="model">Модель</label><input id="model" placeholder="Например, модель из каталога провайдера">
+<label for="gateway">Адрес серверного шлюза</label><input id="gateway" placeholder="https://your-worker.example.workers.dev">
+<label for="system">Системная инструкция</label><textarea id="system" rows="3">Ты полезный ИИ-помощник. Отвечай по-русски, ясно и точно.</textarea>
+<div class="actions"><button type="button" class="secondary" id="save">Сохранить настройки</button><button type="button" class="secondary" id="export">Экспорт истории</button><button type="button" class="secondary" id="clear">Очистить чат</button></div>
+<p class="hint">API-ключи не вводятся на этой странице. Они должны храниться как секреты на сервере-шлюзе. Использование API может быть платным.</p>
+</details></main><script src="app.js"></script></body></html>
